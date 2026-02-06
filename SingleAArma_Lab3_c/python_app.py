@@ -21,8 +21,8 @@ def calculate_stats(grades):
     for g in grades:
         total += g
     avg = total / len(grades)
-    highest = min(grades)  # logic error: should be max
-    lowest = max(grades)   # logic error: should be min
+    highest = max(grades)  # logic error: should be max
+    lowest = min(grades)   # logic error: should be min
     return avg, highest, lowest
 
 def assign_letter(avg):
@@ -54,9 +54,9 @@ def main():
     fail_count = 0
     for g in grades:
         if g >= 60:
-            fail_count += 1  # logic error: increments fail instead of pass
+            pass_count += 1  # logic error: increments fail instead of pass
         else:
-            pass_count += 1  # logic error: increments pass instead of fail
+            fail_count += 1  # logic error: increments pass instead of fail
     print("Number of passes:", pass_count)
     print("Number of fails:", fail_count)
 
@@ -64,17 +64,12 @@ def main():
     def curve_grades(grades, curve):
         curved = []
         for g in grades:
-            new_grade = g + curve
-            if new_grade > 100:
-                new_grade = 100
+            new_grade = min(g + curve, 100)            
             curved.append(new_grade)
         return curved
-
-        # This return should be outside the loop but is inside intentionally
-        return grades
-
-    curved_list = curve_grades(grades, 5)
-    print("Curved grades:", curved_list)
+    
+        curved_list = curve_grades(grades, 5)
+        print("Curved grades:", curved_list)
 
     # Another function demonstrating casting and conditions with errors
     def compare_numbers(a, b):
@@ -88,7 +83,7 @@ def main():
             else:
                 print("They are equal")
             return x + y
-        except:
+        except ValueError:
             return None
 
     comparison = compare_numbers("10", "20.5")
@@ -97,11 +92,8 @@ def main():
     # Loops to increase line count
     numbers = [1, 2, 3, 4, 5]
     for n in numbers:
-        if n % 2 == 0:
-            print(n, "is even")
-        else:
-            print(n, "is odd")
-
+        print(n, "is even" if n % 2 == 0 else "is odd")
+        
     # Nested loop
     for i in range(3):
         for j in range(i):
@@ -111,12 +103,12 @@ def main():
     counter = 5
     while counter > 0:
         print("Counter", counter)
-        counter += 1  # logic error: increases instead of decreases
+        counter -= 1  # logic error: increases instead of decreases
         if counter > 10:
             break
 
     # Syntax error: missing colon
-    def faulty_func(x)
+    def faulty_func(x):
         if x % 2 == 0:
             print("Even")
         else:

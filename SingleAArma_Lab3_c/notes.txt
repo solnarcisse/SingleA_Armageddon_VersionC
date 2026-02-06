@@ -1,0 +1,29 @@
+     Written troubleshooting explanation
+
+Lines #24,#25 - These are reversed
+Problem =  highest = min(grades)  # logic error: should be max
+    lowest = max(grades)   # logic error: should be min
+
+Fix = highest = max(grades)  # logic error: should be max
+    lowest = min(grades)   # logic error: should be min 
+
+Lines #57,#59 - Incremented the wrong counters
+Problem =   fail_count += 1  # logic error: increments fail instead of pass
+        else:
+            pass_count += 1  # logic error: increments pass instead of fail
+
+Fix =       pass_count += 1  # logic error: increments fail instead of pass
+        else:
+            fail_count += 1  # logic error: increments pass instead of fail
+
+Line #74 - return grades (dead code) Can be deleted entirely
+
+Line #114 - Increases instead of Decreases
+Problem =  counter += 1  # logic error: increases instead of decreases
+
+Fix = counter -= 1  # logic error: increases instead of decreases
+
+Line #119 - Missing colon (This stops the entire program from running)
+Problem = def faulty_func(x)
+
+Fix = def faulty_func(x):
