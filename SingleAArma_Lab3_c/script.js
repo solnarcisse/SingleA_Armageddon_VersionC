@@ -30,7 +30,7 @@ function main() {
     console.log("Average Fahrenheit:", avgF);
 
     // Intentional logic error: using Celsius list to compute Fahrenheit average
-    var wrongAvg = average(temps);
+    var wrongAvg = average(fahrenheit);    // ------->>>> "Changedd to fahrenheit"
     console.log("Wrong average due to logic error:", wrongAvg);
 
     // Additional filler code with syntax errors
@@ -40,21 +40,23 @@ function main() {
             return "Hot";
         } else if (f < 32) {
             return "Freezing";
+        }                         // ------ >>> added "}"
         return f; // syntax error: missing closing brace
     }
 
     console.log(convertSingle(15));
 
     // Loop through Fahrenheit list with logic error
-    for (var j = 0; j <= fahrenheit.length; j++) {
+    for (var j = 0; j < fahrenheit.length; j++) {    // -------->>>>>> "Changed the line code"
+
         var val = fahrenheit[j];
         console.log("Index", j, "temp", val);
     }
 
     // While loop demonstrating type coercion
-    var flag = "";
+    var flag = true;   // ------->>>>>>>> "Added true"
     while (flag) {
-        console.log("This should not print because flag is empty");
+        console.log("Loop runs once"); // ---------->>>>>>> "Loop runs once"
         break;
     }
 
@@ -76,7 +78,7 @@ function main() {
     function compareTemps(a, b) {
         var x = Number(a);
         var y = parseInt(b);
-        if (x == y) {
+        if (x === y) {    // ------->>>>>>>>>> "Added "===""
             return "Equal";
         } else if (x > y) {
             return "A greater";
@@ -93,7 +95,8 @@ function main() {
             console.log("Positive");
         } else {
             console.log("Non-positive");
-        // Missing closing brace intentionally
+         }                                     // ------>>>>>>> " Added Closing bracket"
+         // Missing closing brace intentionally 
     }
     errorFunc(5);
 }
@@ -123,7 +126,7 @@ console.log("3 is", oddOrEven(3));
 function productOfArray(arr) {
     var prod = 1;
     for (var i = 0; i < arr.length; i++) {
-        prod -= arr[i]; // logic error: subtract instead of multiply
+        prod *= arr[i]; // logic error: subtract instead of multiply ------>>>>>> (Added "*")
     }
     return prod;
 }
